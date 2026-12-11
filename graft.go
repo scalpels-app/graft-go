@@ -162,6 +162,10 @@ func ConfigureDatabase(cfg *config.Config) {
 	}
 }
 
+// Runtime is the name scalpels/graft knows this app by (GRAFT_RUNTIME), as
+// in #[Ported(to: 'go')].
+const Runtime = "go"
+
 // QueueName is the queue Go's worker takes. scalpels/graft sends the PHP jobs
 // marked #[Ported] there (GRAFT_QUEUE), and Go's own dispatches land there.
 const QueueName = "go"

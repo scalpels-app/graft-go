@@ -56,6 +56,7 @@ type inspection struct {
 }
 
 type ported struct {
+	To     []string `json:"to"`
 	Kind   string   `json:"kind"`
 	Class  string   `json:"class"`
 	Method string   `json:"method"`
@@ -273,6 +274,8 @@ func inspect(ctx context.Context) (*inspection, error) {
 	if err := json.Unmarshal(lastLine(stdout.Bytes()), &php); err != nil {
 		return nil, fmt.Errorf("read the PHP app: %w\n%s", err, stdout.String())
 	}
+	// A PHP app that a Rust app also serves marks some code for Rust only.
+	php.Ported = slices.DeleteFunc(php.Ported, func(p ported) bool { return !slices.Contains(p.To, Runtime) })
 	return &php, nil
 }
 

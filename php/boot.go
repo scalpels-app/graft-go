@@ -50,7 +50,7 @@ func Boot(logger *slog.Logger) (app *App, stop func()) {
 			}
 		}
 	}
-	for name, value := range map[string]string{"GRAFT_RUNTIME": "go", "GRAFT_QUEUE": graft.QueueName} {
+	for name, value := range map[string]string{"GRAFT_RUNTIME": graft.Runtime, "GRAFT_QUEUE": graft.QueueName} {
 		if os.Getenv(name) == "" {
 			os.Setenv(name, value)
 		}
